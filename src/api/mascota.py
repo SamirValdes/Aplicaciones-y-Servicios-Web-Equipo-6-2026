@@ -63,4 +63,3 @@ def eliminar_mascota(mascota_id: UUID, db: Session = Depends(get_db)):
     if mascota is None:
         raise HTTPException(status_code=404, detail="Mascota no encontrada")
     repo.eliminar(db, mascota)
-    

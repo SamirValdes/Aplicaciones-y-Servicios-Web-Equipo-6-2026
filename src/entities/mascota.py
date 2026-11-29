@@ -19,4 +19,3 @@ class Mascota(Base):
     especie: Mapped[str] = mapped_column(String(50), nullable=False)
     edad: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     adoptada: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
-    

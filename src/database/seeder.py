@@ -5,8 +5,8 @@ from sqlalchemy.orm import Session
 
 from src.database.database import Base, SessionLocal, engine
 from src.entities.estudiante import Estudiante
-from src.entities.producto import Producto
 from src.entities.mascota import Mascota
+from src.entities.producto import Producto
 
 ESTUDIANTES_SEMILLA = [
     {"nombre": "Juan David Perez", "programa": "Ingenieria de Sistemas", "semestre": 5},
@@ -36,15 +36,14 @@ PRODUCTOS_SEMILLA = [
         "descripcion": "Mouse ergonomico con conexion USB",
         "precio": 85000,
         "stock": 20,
-    }
-   
+    },
 ]
+
 MASCOTAS_SEMILLA = [
     {"nombre": "Max", "especie": "Perro", "edad": 3, "adoptada": False},
     {"nombre": "Luna", "especie": "Gato", "edad": 2, "adoptada": True},
     {"nombre": "Rocky", "especie": "Perro", "edad": 5, "adoptada": False},
 ]
-
 
 
 def crear_tablas() -> None:
@@ -92,7 +91,7 @@ def main() -> None:
 
     print(
         f"Seeder terminado. Estudiantes nuevos: {estudiantes}. "
-        f"Productos nuevos: {productos}"
+        f"Productos nuevos: {productos}. "
         f"Mascotas nuevas: {mascotas}"
     )
 
