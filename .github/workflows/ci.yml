@@ -1,0 +1,61 @@
+name: CI - Verificar Pull Request
+
+"on":
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verificar:
+    name: Verificar codigo, formato, BD, pruebas y Docker
+    runs-on: ubuntu-latest
+    environment: DATABASE_URL
+
+    steps:
+      - name: Descargar el codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verificar que el codigo compile
+        run: python -m compileall -q main.py src
+
+      - name: Verificar formato PEP 8 con Pylint
+        run: python -m pylint main.py src
+
+      - name: Verificar que la app FastAPI se pueda importar
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          python -c "from main import app; print('Rutas registradas', len(app.routes))"
+
+      - name: Verificar la conexion a la base de datos
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python -m scripts.verificar_bd
+
+      - name: Ejecutar pruebas con Pytest
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: pytest
+
+      - name: Construir la imagen Docker
+        run: docker build -t fastapi_app .
+
+      - name: Ejecutar aplicacion en Docker
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          docker run -d -p 8000:8000 -e DATABASE_URL="${{ secrets.DATABASE_URL }}" --name contenedor_api fastapi_app
+          sleep 5
+          curl -f http://localhost:8000/docs || exit 1
+          docker stop contenedor_api
