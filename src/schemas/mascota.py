@@ -38,3 +38,4 @@ class MascotaRead(BaseModel):
     adoptada: bool
 
     model_config = {"from_attributes": True}
+    

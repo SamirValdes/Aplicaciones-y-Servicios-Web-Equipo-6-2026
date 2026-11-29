@@ -65,3 +65,4 @@ def eliminar(db: Session, mascota: Mascota) -> None:
     """Elimina una mascota de la base de datos"""
     db.delete(mascota)
     db.commit()
+    
