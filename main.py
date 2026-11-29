@@ -12,6 +12,7 @@ from src.database.database import Base, engine
 from src.entities.estudiante import Estudiante
 from src.entities.persona import Persona
 from src.entities.producto import Producto
+from src.entities.mascota import Mascota
 
 # pylint: enable=unused-import
 
@@ -19,7 +20,7 @@ from src.entities.producto import Producto
 from src.api.estudiante import router as estudiantes_router
 from src.api.producto import router as productos_router
 from src.api.persona import router as personas_router
-
+from src.api.mascota import router as mascotas_router
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
@@ -50,6 +51,7 @@ app.add_middleware(
 app.include_router(estudiantes_router)
 app.include_router(productos_router)
 app.include_router(personas_router)
+app.include_router(mascotas_router)
 
 
 @app.get("/")

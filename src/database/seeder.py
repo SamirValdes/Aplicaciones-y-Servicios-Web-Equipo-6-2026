@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from src.database.database import Base, SessionLocal, engine
 from src.entities.estudiante import Estudiante
+from src.entities.mascota import Mascota
 from src.entities.producto import Producto
 
 ESTUDIANTES_SEMILLA = [
@@ -36,6 +37,12 @@ PRODUCTOS_SEMILLA = [
         "precio": 85000,
         "stock": 20,
     },
+]
+
+MASCOTAS_SEMILLA = [
+    {"nombre": "Max", "especie": "Perro", "edad": 3, "adoptada": False},
+    {"nombre": "Luna", "especie": "Gato", "edad": 2, "adoptada": True},
+    {"nombre": "Rocky", "especie": "Perro", "edad": 5, "adoptada": False},
 ]
 
 
@@ -78,12 +85,14 @@ def main() -> None:
     try:
         estudiantes = _insertar_si_falta(db, Estudiante, "nombre", ESTUDIANTES_SEMILLA)
         productos = _insertar_si_falta(db, Producto, "nombre", PRODUCTOS_SEMILLA)
+        mascotas = _insertar_si_falta(db, Mascota, "nombre", MASCOTAS_SEMILLA)
     finally:
         db.close()
 
     print(
         f"Seeder terminado. Estudiantes nuevos: {estudiantes}. "
-        f"Productos nuevos: {productos}"
+        f"Productos nuevos: {productos}. "
+        f"Mascotas nuevas: {mascotas}"
     )
 
 
